@@ -47,6 +47,25 @@
   .msg-html img { max-width: 100%; max-height: 52vh; border-radius: .8vw; vertical-align: middle; }
   .web { flex: 1; position: relative; border-radius: 1.2vw; overflow: hidden; background: #000; }
   .web iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+   
+  #raiz.completa .cab, #raiz.completa .pie { display: none; }
+  #raiz.completa .cuerpo { padding: 0; }
+  #raiz.completa .web { border-radius: 0; }
+  .img-sola { flex: 1; position: relative; overflow: hidden; background: #000; }
+  .img-sola img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+  .img-sola.llenar img { object-fit: cover; }
+   
+  .img-sola video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .ig { flex: 1; display: flex; align-items: center; min-height: 0; }
+  .ig-foto { flex: 0 0 34vw; height: 34vw; max-height: 100%; border-radius: 1.4vw; overflow: hidden; background: #000; margin-right: 3.4vw; position: relative; }
+  .ig-foto img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ig-der { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; max-height: 100%; }
+  .ig-cuenta { font-size: 1.8vw; font-weight: 700; color: #f7a6c9; margin-bottom: 1.2vw; }
+  .ig-txt { font-size: 2.3vw; line-height: 1.35; white-space: pre-line; overflow: hidden; max-height: 33vw; }
+  .ig-txt.largo { font-size: 1.85vw; }
+  .ig-fecha { font-size: 1.5vw; color: #b8cad6; margin-top: 1.4vw; }
+  #relojMini { position: absolute; right: 1.2vw; bottom: 1.2vw; z-index: 5; display: none; font-size: 1.6vw; font-weight: 700; color: #fff; background: rgba(0, 0, 0, .45); padding: .2vw .8vw; border-radius: .6vw; }
+  #raiz.completa #relojMini { display: block; }
   .c-azul { background: #1c4e80; } .c-verde { background: #1d6b4f; } .c-morado { background: #4b3a8c; }
   .c-ambar { background: #ffd166; color: #3a2a00; } .c-rojo { background: #b3261e; }
   .portada { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -80,6 +99,7 @@
     </div>
   </div>
   <div class="cuerpo" id="cuerpo"></div>
+  <div id="relojMini">--:--</div>
   <div class="pie vacio" id="pie">
     <div class="pie-msg" id="pieMsg"></div>
     <div class="pie-der"><span id="pieAct"></span><span class="puntos" id="puntos"></span></div>
@@ -141,6 +161,7 @@
     $('reloj').textContent = horaTexto();
     $('cabFecha').textContent = ($('cabTitulo').textContent === 'IES Alixar' ? '' : 'IES Alixar · ') + textoFecha();
     $('reposoReloj').textContent = horaTexto();
+    $('relojMini').textContent = horaTexto();
   }
 
   
@@ -194,6 +215,16 @@
       if ((desde !== null && ahora < desde) || (hasta !== null && ahora >= hasta)) { return; }
       if (p.tipo === 'dace') {
         paginasDace(p).forEach(function(pg) { lista.push({ p: p, pagina: pg }); });
+      } else if (p.tipo === 'instagram') {
+        
+        (p.publicaciones || []).forEach(function(pub, i) {
+          (pub.medios || []).forEach(function(m, j) {
+            lista.push({ p: p, ig: { pub: pub, medio: m }, sub: 'ig' + i + '-' + j });
+          });
+          if (p.conTexto && (pub.texto || '').replace(/\s+/g, '')) {
+            lista.push({ p: p, igTexto: pub, sub: 'igt' + i });
+          }
+        });
       } else {
         lista.push({ p: p });
       }
@@ -272,9 +303,77 @@
   }
 
   
-  function pintarWeb(diapo) {
+  
+  
+  var turno = 0;
+  var turnoVimeo = -1;
+  var colaYouTube = [];
+  var cargandoYouTube = false;
+
+  function terminar(t) {
+    if (t !== turno) { return; }
+    ultimaClave = '';
+    siguiente();
+  }
+
+  function conYouTube(fn) {
+    if (window.YT && window.YT.Player) { fn(); return; }
+    colaYouTube.push(fn);
+    if (cargandoYouTube) { return; }
+    cargandoYouTube = true;
+    var previo = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function() {
+      if (previo) { try { previo(); } catch (e) {   } }
+      var cola = colaYouTube;
+      colaYouTube = [];
+      cola.forEach(function(f) { try { f(); } catch (e) {   } });
+    };
+    var guion = document.createElement('script');
+    guion.src = 'https://www.youtube.com/iframe_api';
+    document.getElementsByTagName('head')[0].appendChild(guion);
+  }
+
+  function escucharYouTube(marco, t) {
+    conYouTube(function() {
+      if (t !== turno) { return; }
+      new window.YT.Player(marco, {
+        events: {
+          onReady: function(e) { try { e.target.mute(); e.target.playVideo(); } catch (x) {   } },
+          onStateChange: function(e) {
+            if (e.data !== 0) { return; }
+            var lista = null;
+            var i = 0;
+            try { lista = e.target.getPlaylist(); i = e.target.getPlaylistIndex(); } catch (x) { lista = null; }
+            if (!lista || !lista.length || i >= lista.length - 1) { terminar(t); }
+          },
+          
+          onError: function() { setTimeout(function() { terminar(t); }, 10000); }
+        }
+      });
+    });
+  }
+
+  function escucharVimeo(marco, t) {
+    turnoVimeo = t;
+    marco.onload = function() {
+      try {
+        marco.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'finish' }), 'https://player.vimeo.com');
+        marco.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'ended' }), 'https://player.vimeo.com');
+      } catch (e) {   }
+    };
+  }
+
+  window.addEventListener('message', function(ev) {
+    if (String(ev.origin || '').indexOf('https://player.vimeo.com') !== 0) { return; }
+    var d = ev.data;
+    try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (e) { return; }
+    if (d && (d.event === 'finish' || d.event === 'ended')) { terminar(turnoVimeo); }
+  }, false);
+
+  
+  
+  function pintarWeb(diapo, t) {
     var p = diapo.p;
-    $('cabTitulo').textContent = p.titulo || 'IES Alixar';
     var caja = el('div', 'web');
     if (/^https:\/\//.test(String(p.embed || ''))) {
       var marco = document.createElement('iframe');
@@ -282,9 +381,93 @@
       marco.setAttribute('allowfullscreen', 'true');
       marco.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       marco.setAttribute('title', p.titulo || 'Vídeo');
-      marco.src = p.embed;
+      var src = p.embed;
+      if (p.controlador === 'youtube' && window.location.origin && window.location.origin !== 'null') {
+        src += '&origin=' + encodeURIComponent(window.location.origin);
+      }
+      marco.src = src;
       caja.appendChild(marco);
+      $('cuerpo').appendChild(caja);
+      if (p.hastaFinal && p.controlador === 'youtube') { escucharYouTube(marco, t); }
+      if (p.hastaFinal && p.controlador === 'vimeo') { escucharVimeo(marco, t); }
+      return;
     }
+    $('cuerpo').appendChild(caja);
+  }
+
+  
+  function pintarImagen(diapo) {
+    var p = diapo.p;
+    var caja = el('div', 'img-sola' + (p.ajuste === 'llenar' ? ' llenar' : ''));
+    var img = document.createElement('img');
+    img.alt = '';
+    img.src = String(p.src || '');
+    caja.appendChild(img);
+    $('cuerpo').appendChild(caja);
+  }
+
+  
+  function pintarIgMedio(diapo, t) {
+    var m = diapo.ig.medio;
+    var caja = el('div', 'img-sola');
+    if (m.tipo === 'video') {
+      var v = document.createElement('video');
+      v.muted = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('autoplay', '');
+      v.setAttribute('preload', 'auto');
+      if (m.miniatura) { v.setAttribute('poster', m.miniatura); }
+      v.onended = function() { terminar(t); };
+      v.onerror = function() { setTimeout(function() { terminar(t); }, 3000); };
+      v.src = String(m.url || '');
+      caja.appendChild(v);
+      $('cuerpo').appendChild(caja);
+      try { var pr = v.play(); if (pr && pr['catch']) { pr['catch'](function() {   }); } } catch (e) {   }
+      return;
+    }
+    var img = document.createElement('img');
+    img.alt = '';
+    img.setAttribute('referrerpolicy', 'no-referrer');
+    img.onerror = function() { setTimeout(function() { terminar(t); }, 1500); };
+    img.src = String(m.url || '');
+    caja.appendChild(img);
+    $('cuerpo').appendChild(caja);
+  }
+
+  function haceDias(fecha) {
+    var f = String(fecha || '').split('-');
+    if (f.length !== 3) { return ''; }
+    var h = claveHoy().split('-');
+    var n = Math.round((Date.UTC(+h[0], h[1] - 1, +h[2]) - Date.UTC(+f[0], f[1] - 1, +f[2])) / 86400000);
+    if (n <= 0) { return 'Hoy'; }
+    if (n === 1) { return 'Ayer'; }
+    return 'Hace ' + n + ' días';
+  }
+
+  function pintarIgTexto(diapo) {
+    var pub = diapo.igTexto;
+    var p = diapo.p;
+    $('cabTitulo').textContent = 'En nuestro Instagram';
+    var caja = el('div', 'ig');
+    var m = (pub.medios || [])[0] || {};
+    var src = m.tipo === 'video' ? m.miniatura : m.url;
+    if (src) {
+      var foto = el('div', 'ig-foto');
+      var img = document.createElement('img');
+      img.alt = '';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      img.src = String(src);
+      foto.appendChild(img);
+      caja.appendChild(foto);
+    }
+    var der = el('div', 'ig-der');
+    if (p.cuenta) { der.appendChild(el('div', 'ig-cuenta', '📸 ' + p.cuenta)); }
+    var texto = String(pub.texto || '');
+    der.appendChild(el('div', 'ig-txt' + (texto.length > 320 ? ' largo' : ''), texto));
+    var cuando = haceDias(pub.fecha);
+    if (cuando) { der.appendChild(el('div', 'ig-fecha', cuando)); }
+    caja.appendChild(der);
     $('cuerpo').appendChild(caja);
   }
 
@@ -319,6 +502,7 @@
     if (d && (!d.activa || (!previa && !encendida(d)))) {
       vaciar($('cuerpo'));
       ultimaClave = '';
+      turno = turno + 1;
       reposo(true);
       temporizador = setTimeout(siguiente, 30000);
       return;
@@ -329,23 +513,37 @@
     if (!lista.length) {
       vaciar($('cuerpo'));
       ultimaClave = '';
+      turno = turno + 1;
+      $('raiz').className = '';
       pintarPortada(d || datos);
       temporizador = setTimeout(siguiente, 20000);
       return;
     }
     if (indice >= lista.length) { indice = 0; }
     var diapo = lista[indice];
-    var clave = JSON.stringify(diapo.p) + '|' + (diapo.pagina ? diapo.pagina.n : 0);
+    var clave = JSON.stringify(diapo.p) + '|' + (diapo.pagina ? diapo.pagina.n : 0) + '|' + (diapo.sub || '');
     
     if (!(lista.length === 1 && clave === ultimaClave)) {
       vaciar($('cuerpo'));
-      if (diapo.p.tipo === 'dace') { pintarDace(diapo); } else if (diapo.p.tipo === 'web') { pintarWeb(diapo); } else { pintarMensaje(diapo); }
+      turno = turno + 1;
+      var completa = diapo.p.tipo === 'web' || diapo.p.tipo === 'imagen' || Boolean(diapo.ig);
+      $('raiz').className = completa ? 'completa' : '';
+      if (diapo.ig) { pintarIgMedio(diapo, turno); }
+      else if (diapo.igTexto) { pintarIgTexto(diapo); }
+      else if (diapo.p.tipo === 'dace') { pintarDace(diapo); }
+      else if (diapo.p.tipo === 'web') { pintarWeb(diapo, turno); }
+      else if (diapo.p.tipo === 'imagen') { pintarImagen(diapo); }
+      else { pintarMensaje(diapo); }
     }
     ultimaClave = clave;
     pintarReloj();
-    pintarPie(d, indice, lista.length);
+    pintarPie(d, indice, lista.length > 24 ? 0 : lista.length);
     indice = indice + 1;
-    temporizador = setTimeout(siguiente, Math.max(5, Number(diapo.p.segundos) || 20) * 1000);
+    
+    var seg = Math.max(5, Number(diapo.p.segundos) || 20);
+    if (diapo.ig && diapo.ig.medio.tipo === 'video') { seg = 600; }
+    if (diapo.igTexto) { seg = Math.max(5, Number(diapo.p.segTexto) || 12); }
+    temporizador = setTimeout(siguiente, seg * 1000);
   }
 
   
