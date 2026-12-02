@@ -174,10 +174,28 @@
       x.onreadystatechange = function() {
         if (x.readyState === 4 && x.status === 200) {
           try { datos = JSON.parse(x.responseText); } catch (e) {   }
+          revisarPagina(datos);
         }
       };
       x.send();
     } catch (e) {   }
+  }
+
+  
+  
+  
+  var paginaVista = '';
+  var recargando = false;
+  function revisarPagina(d) {
+    var v = d && d.pagina ? String(d.pagina) : '';
+    if (!/^[0-9a-f]{6,40}$/.test(v) || recargando) { return; }
+    var m = /[?&]v=([0-9a-f]+)/.exec(window.location.search || '');
+    if (!paginaVista) { paginaVista = m ? m[1] : v; }
+    if (v === paginaVista) { return; }
+    recargando = true;
+    setTimeout(function() {
+      window.location.replace(window.location.pathname + '?v=' + v);
+    }, 180000);
   }
 
   function datosDeHoy() {
@@ -213,6 +231,8 @@
       var desde = minutos(p.desde);
       var hasta = minutos(p.hasta);
       if ((desde !== null && ahora < desde) || (hasta !== null && ahora >= hasta)) { return; }
+      
+      if (!/^(dace|mensaje|web|imagen|instagram)$/.test(String(p.tipo || 'mensaje'))) { return; }
       if (p.tipo === 'dace') {
         paginasDace(p).forEach(function(pg) { lista.push({ p: p, pagina: pg }); });
       } else if (p.tipo === 'instagram') {
