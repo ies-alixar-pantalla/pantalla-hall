@@ -185,18 +185,26 @@
   
   
   
+  
+  
+  
+  var miPagina = 'b81ac21ae3';
   var paginaVista = '';
   var recargando = false;
   function revisarPagina(d) {
     var v = d && d.pagina ? String(d.pagina) : '';
     if (!/^[0-9a-f]{6,40}$/.test(v) || recargando) { return; }
     var m = /[?&]v=([0-9a-f]+)/.exec(window.location.search || '');
-    if (!paginaVista) { paginaVista = m ? m[1] : v; }
-    if (v === paginaVista) { return; }
+    var conocida = /^[0-9a-f]{6,40}$/.test(miPagina) ? miPagina : '';
+    if (!conocida && !paginaVista) { paginaVista = m ? m[1] : v; }
+    if (v === (conocida || paginaVista)) { return; }
     recargando = true;
+    
+    
+    var yaPedida = m && m[1] === v;
     setTimeout(function() {
-      window.location.replace(window.location.pathname + '?v=' + v);
-    }, 180000);
+      window.location.replace(window.location.pathname + '?v=' + v + (yaPedida ? '&r=' + new Date().getTime() : ''));
+    }, yaPedida ? 180000 : 5000);
   }
 
   function datosDeHoy() {
