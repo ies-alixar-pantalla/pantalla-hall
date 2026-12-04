@@ -65,8 +65,66 @@
   .ig-txt { font-size: 2.3vw; line-height: 1.35; white-space: pre-line; overflow: hidden; max-height: 33vw; }
   .ig-txt.largo { font-size: 1.85vw; }
   .ig-fecha { font-size: 1.5vw; color: #b8cad6; margin-top: 1.4vw; }
-  #relojMini { position: absolute; right: 1.2vw; bottom: 1.2vw; z-index: 5; display: none; font-size: 1.6vw; font-weight: 700; color: #fff; background: rgba(0, 0, 0, .45); padding: .2vw .8vw; border-radius: .6vw; }
-  #raiz.completa #relojMini { display: block; }
+   
+  #relojGrande { position: absolute; z-index: 6; font-size: 10vw; font-weight: 700; line-height: 1; color: #fff;
+    background: rgba(11, 33, 49, .86); padding: .5vw 1.5vw .7vw; border-radius: 1.4vw; box-shadow: 0 .3vw 1.2vw rgba(0, 0, 0, .35);
+    font-variant-numeric: tabular-nums; transition: opacity .5s; }
+  #raiz.completa #relojGrande { background: rgba(0, 0, 0, .55); }
+  #raiz.sin-reloj #relojGrande { display: none; }
+  .cab.izq, .pie.izq { flex-direction: row-reverse; }
+  .cab.izq .cab-izq { flex-direction: row-reverse; text-align: right; }
+  .cab.izq .logo { margin-right: 0; margin-left: 1.5vw; }
+  .pie.izq .pie-der { margin-left: 0; margin-right: 2vw; }
+   
+  .frase { flex: 1; display: flex; align-items: center; min-height: 0; }
+  .frase-foto { flex: 0 0 29vw; height: 37vw; max-height: 100%; border-radius: 1.6vw; overflow: hidden; background: #163a52; position: relative; margin-right: 4vw; box-shadow: 0 .4vw 1.6vw rgba(0, 0, 0, .35); }
+  .frase-foto img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+  .frase-emoji { flex: 0 0 29vw; height: 29vw; max-height: 100%; border-radius: 50%; background: #163a52; margin-right: 4vw; display: flex; align-items: center; justify-content: center; font-size: 15vw; }
+  .frase-der { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; max-height: 100%; }
+  .frase-comillas { font-size: 9vw; line-height: .6; color: #ffd166; height: 4.2vw; font-family: Georgia, 'Times New Roman', serif; }
+  .frase-txt { font-size: 4.3vw; font-weight: 700; line-height: 1.18; }
+  .frase-txt.medio { font-size: 3.5vw; }
+  .frase-txt.largo { font-size: 2.9vw; }
+  .frase-autor { font-size: 2.5vw; color: #ffd166; margin-top: 2.2vw; }
+  .frase-at { font-size: 1.5vw; color: #b8cad6; margin-left: .8vw; }
+   
+  .dace { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 1.8vw; gap: 1.8vw; min-height: 0; }
+  .dace.n1 { grid-template-columns: 1fr; }
+   
+  .dace.n3 { display: flex; flex-direction: column; }
+  .dace-fila { display: flex; flex: 0 0 auto; margin-bottom: 1.8vw; }
+  .dace-fila .tarjeta { flex: 1 1 0; min-width: 0; }
+  .dace-fila .tarjeta + .tarjeta { margin-left: 1.8vw; }
+  .dace.n3 > .tarjeta { flex: 1 1 auto; }
+   
+  .dace.apretado .tarjeta { zoom: .86; }
+  .dace.muy-apretado .tarjeta { zoom: .74; }
+  .dace .tarjeta { margin: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; padding: 1.2vw 1.7vw; }
+  .dace.n1 .tarjeta, .dace.n2 .tarjeta { justify-content: center; }
+  .dace-donde { font-size: 1.6vw; font-weight: 700; color: #ffb199; margin-bottom: .6vw; }
+  .tarjeta.centro .dace-donde { color: #8fe3d6; }
+  .dace.n2 .tar-nom { font-size: 3.2vw; }
+  .dace.n2 .tar-meta, .dace.n2 .bloque-h, .dace.n2 .acomp { font-size: 1.9vw; }
+  .dace.n2 .grupo { font-size: 2.1vw; }
+  .dace.n2 .dace-donde { font-size: 2vw; }
+  .dace.n3 .tar-nom { font-size: 2.3vw; }
+  .dace.n3 .tar-meta, .dace.n3 .bloque-h, .dace.n3 .acomp { font-size: 1.5vw; }
+  .dace.n3 .grupo { font-size: 1.6vw; }
+  .dace.n3 .bloque { margin-top: .4vw; }
+  .dace.n3 .dace-donde { font-size: 1.4vw; margin-bottom: .3vw; }
+   
+  .dace.n1 .tarjeta { flex-direction: row; align-items: center; padding: 2.4vw 3vw; border-top-width: .7vw; }
+  .dace-dibujo { flex: 0 0 19vw; text-align: center; margin-right: 3.4vw; }
+  .dace-circulo { width: 19vw; height: 19vw; border-radius: 50%; background: #ff7a59; display: flex; align-items: center; justify-content: center; font-size: 11vw; }
+  .tarjeta.centro .dace-circulo { background: #2bb3a3; }
+  .dace-etiqueta { font-size: 1.6vw; font-weight: 700; letter-spacing: .25vw; color: #d3e0e8; margin-top: 1vw; }
+  .dace-texto { flex: 1; min-width: 0; }
+  .dace.n1 .dace-donde { font-size: 2.4vw; }
+  .dace.n1 .tar-nom { font-size: 4.8vw; line-height: 1.08; }
+  .dace.n1 .tar-meta, .dace.n1 .bloque-h { font-size: 2.6vw; }
+  .dace.n1 .grupo { font-size: 2.9vw; padding: .4vw 1.3vw; }
+  .dace.n1 .acomp { font-size: 2.2vw; }
+  .dace.n1 .bloque { margin-top: 1.2vw; }
   .c-azul { background: #1c4e80; } .c-verde { background: #1d6b4f; } .c-morado { background: #4b3a8c; }
   .c-ambar { background: #ffd166; color: #3a2a00; } .c-rojo { background: #b3261e; }
   .portada { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -86,7 +144,7 @@
 </head>
 <body>
 <div id="raiz">
-  <div class="cab">
+  <div class="cab" id="cab">
     <div class="cab-izq">
       <div class="logo">IES</div>
       <div>
@@ -94,13 +152,9 @@
         <div class="cab-sub" id="cabFecha"></div>
       </div>
     </div>
-    <div>
-      <div class="reloj" id="reloj">--:--</div>
-      <div class="reloj-sub" id="relojSub"></div>
-    </div>
   </div>
   <div class="cuerpo" id="cuerpo"></div>
-  <div id="relojMini">--:--</div>
+  <div id="relojGrande" class="esq0">--:--</div>
   <div class="pie vacio" id="pie">
     <div class="pie-msg" id="pieMsg"></div>
     <div class="pie-der"><span id="pieAct"></span><span class="puntos" id="puntos"></span></div>
@@ -159,10 +213,53 @@
   }
 
   function pintarReloj() {
-    $('reloj').textContent = horaTexto();
     $('cabFecha').textContent = ($('cabTitulo').textContent === 'IES Alixar' ? '' : 'IES Alixar · ') + textoFecha();
     $('reposoReloj').textContent = horaTexto();
-    $('relojMini').textContent = horaTexto();
+    $('relojGrande').textContent = horaTexto();
+  }
+
+  
+  
+  var esquina = 3;
+
+  
+  
+  
+  
+  
+  function colocarReloj() {
+    var r = $('relojGrande');
+    var cuerpo = $('cuerpo');
+    var ancho = window.innerWidth || document.documentElement.clientWidth;
+    var margen = Math.round(ancho * 0.012);
+    var completa = /(^|\s)completa(\s|$)/.test($('raiz').className);
+    var arriba = esquina === 0 || esquina === 3;
+    var izquierda = esquina === 2 || esquina === 3;
+    r.style.top = arriba ? margen + 'px' : 'auto';
+    r.style.bottom = arriba ? 'auto' : margen + 'px';
+    r.style.right = izquierda ? 'auto' : margen + 'px';
+    r.style.left = izquierda ? margen + 'px' : 'auto';
+    r.className = 'esq' + esquina;
+    $('cab').className = 'cab' + (arriba && izquierda ? ' izq' : '');
+    $('pie').className = $('pie').className.replace(/\s*izq/g, '') + (!arriba && izquierda ? ' izq' : '');
+    cuerpo.style.paddingTop = '';
+    cuerpo.style.paddingBottom = '';
+    if (completa) { return; }
+    var alto = r.offsetHeight + margen;
+    var base = Math.round(ancho * 0.018);
+    if (arriba) {
+      cuerpo.style.paddingTop = Math.max(base, alto - $('cab').offsetHeight + base) + 'px';
+    } else {
+      cuerpo.style.paddingBottom = Math.max(base, alto - $('pie').offsetHeight + base) + 'px';
+    }
+  }
+
+  function cambiarEsquina() {
+    esquina = (esquina + 1) % 4;
+    var r = $('relojGrande');
+    r.style.opacity = '0';
+    colocarReloj();
+    setTimeout(function() { r.style.opacity = '1'; }, 80);
   }
 
   
@@ -188,7 +285,7 @@
   
   
   
-  var miPagina = 'b81ac21ae3';
+  var miPagina = 'e9f0aca9f6';
   var paginaVista = '';
   var recargando = false;
   function revisarPagina(d) {
@@ -220,16 +317,36 @@
   }
 
   
-  function paginasDace(p) {
-    var fuera = p.fuera || [];
-    var centro = p.centro || [];
-    var ambas = fuera.length && centro.length;
-    var tope = ambas ? 3 : 4;
-    var n = Math.max(Math.ceil(fuera.length / tope), Math.ceil(centro.length / tope), 1);
+  
+  
+  
+  function tamanosPaginasDace(n) {
+    if (n <= 3) { return [n]; }
+    var tres = Math.floor(n / 3);
+    var resto = n % 3;
     var res = [];
-    for (var i = 0; i < n; i++) {
-      res.push({ fuera: fuera.slice(i * tope, (i + 1) * tope), centro: centro.slice(i * tope, (i + 1) * tope), n: i + 1, total: n });
+    var i;
+    if (resto === 1) {
+      for (i = 0; i < tres - 1; i++) { res.push(3); }
+      res.push(2, 2);
+    } else {
+      for (i = 0; i < tres; i++) { res.push(3); }
+      if (resto === 2) { res.push(2); }
     }
+    return res;
+  }
+
+  function paginasDace(p) {
+    var items = [];
+    (p.fuera || []).forEach(function(a) { items.push({ a: a, donde: 'fuera' }); });
+    (p.centro || []).forEach(function(a) { items.push({ a: a, donde: 'centro' }); });
+    var tamanos = tamanosPaginasDace(items.length);
+    var res = [];
+    var desde = 0;
+    tamanos.forEach(function(t, i) {
+      res.push({ items: items.slice(desde, desde + t), n: i + 1, total: tamanos.length });
+      desde += t;
+    });
     return res;
   }
 
@@ -241,9 +358,12 @@
       var hasta = minutos(p.hasta);
       if ((desde !== null && ahora < desde) || (hasta !== null && ahora >= hasta)) { return; }
       
-      if (!/^(dace|mensaje|web|imagen|instagram)$/.test(String(p.tipo || 'mensaje'))) { return; }
+      if (!/^(dace|mensaje|web|imagen|instagram|frase)$/.test(String(p.tipo || 'mensaje'))) { return; }
       if (p.tipo === 'dace') {
-        paginasDace(p).forEach(function(pg) { lista.push({ p: p, pagina: pg }); });
+        paginasDace(p).forEach(function(pg) { if (pg.items.length) { lista.push({ p: p, pagina: pg }); } });
+      } else if (p.tipo === 'frase') {
+        
+        if ((p.frases || []).length) { lista.push({ p: p, sub: 'f' + new Date().getTime() }); }
       } else if (p.tipo === 'instagram') {
         
         (p.publicaciones || []).forEach(function(pub, i) {
@@ -266,7 +386,7 @@
   function pintarPie(d, n, total) {
     var msg = d && d.mensajeFijo ? d.mensajeFijo : '';
     $('pieMsg').textContent = msg;
-    $('pie').className = msg ? 'pie' : 'pie vacio';
+    $('pie').className = (msg ? 'pie' : 'pie vacio') + (esquina === 2 && !/sin-reloj/.test($('raiz').className) ? ' izq' : '');
     $('pieAct').textContent = d && d.generado ? 'Actualizado a las ' + String(d.generado).slice(11, 16).replace(/^0/, '') : '';
     var puntos = $('puntos');
     vaciar(puntos);
@@ -277,8 +397,10 @@
     }
   }
 
-  function tarjeta(a, donde) {
+  function tarjeta(a, donde, conDonde) {
     var t = el('div', 'tarjeta ' + donde);
+    
+    if (conDonde) { t.appendChild(el('div', 'dace-donde', donde === 'fuera' ? '🚌 Fuera del centro' : '🏫 En el centro')); }
     t.appendChild(el('div', 'tar-nom', a.nombre));
     var meta = [];
     if (a.lugar) { meta.push(a.lugar); }
@@ -296,22 +418,132 @@
     return t;
   }
 
-  function columna(titulo, clase, lista) {
-    var c = el('div', 'col');
-    c.appendChild(el('div', 'col-tit ' + clase, titulo));
-    lista.forEach(function(a) { c.appendChild(tarjeta(a, clase)); });
-    return c;
-  }
-
   function pintarDace(diapo) {
-    var cuerpo = $('cuerpo');
     var pg = diapo.pagina;
     $('cabTitulo').textContent = diapo.p.titulo || 'Actividades de hoy';
     if (pg.total > 1) {
       $('cabTitulo').appendChild(el('span', 'pagina', '(' + pg.n + ' de ' + pg.total + ')'));
     }
-    if (pg.fuera.length) { cuerpo.appendChild(columna('🚌 Fuera del centro', 'fuera', pg.fuera)); }
-    if (pg.centro.length) { cuerpo.appendChild(columna('🏫 En el centro', 'centro', pg.centro)); }
+    
+    var n = pg.items.length;
+    var rejilla = el('div', 'dace n' + n);
+    var fila = n === 3 ? el('div', 'dace-fila') : null;
+    if (fila) { rejilla.appendChild(fila); }
+    pg.items.forEach(function(x, i) {
+      if (n === 1) {
+        
+        var t = el('div', 'tarjeta ' + x.donde);
+        var dibujo = el('div', 'dace-dibujo');
+        dibujo.appendChild(el('div', 'dace-circulo', x.donde === 'fuera' ? '🚌' : '🎭'));
+        dibujo.appendChild(el('div', 'dace-etiqueta', 'ACTIVIDAD DACE'));
+        t.appendChild(dibujo);
+        var texto = tarjeta(x.a, x.donde, true);
+        texto.className = 'dace-texto';
+        t.appendChild(texto);
+        rejilla.appendChild(t);
+      } else {
+        (fila && i < 2 ? fila : rejilla).appendChild(tarjeta(x.a, x.donde, true));
+      }
+    });
+    $('cuerpo').appendChild(rejilla);
+    ajustarDace(rejilla);
+  }
+
+  
+  function noCabe(rejilla) {
+    if (rejilla.scrollHeight > rejilla.clientHeight + 2) { return true; }
+    var tarjetas = rejilla.getElementsByClassName('tarjeta');
+    for (var i = 0; i < tarjetas.length; i++) {
+      if (tarjetas[i].scrollHeight > tarjetas[i].clientHeight + 2) { return true; }
+    }
+    return false;
+  }
+
+  function ajustarDace(rejilla) {
+    var base = rejilla.className;
+    if (!noCabe(rejilla)) { return; }
+    rejilla.className = base + ' apretado';
+    if (!noCabe(rejilla)) { return; }
+    rejilla.className = base + ' muy-apretado';
+  }
+
+  
+  
+  
+  var frasesVistasMemoria = [];
+
+  function huellaFrase(f) {
+    var s = String(f.t || '') + '|' + String(f.a || '');
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) { h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; }
+    return h.toString(36);
+  }
+
+  function leerVistas() {
+    try {
+      var v = JSON.parse(window.localStorage.getItem('phFrasesVistas') || '[]');
+      return v && v.length !== undefined ? v : [];
+    } catch (e) {
+      return frasesVistasMemoria;
+    }
+  }
+
+  function guardarVistas(v) {
+    frasesVistasMemoria = v;
+    try { window.localStorage.setItem('phFrasesVistas', JSON.stringify(v)); } catch (e) {   }
+  }
+
+  function elegirFrase(frases) {
+    var vistas = leerVistas();
+    var visto = {};
+    vistas.forEach(function(h) { visto[h] = true; });
+    var libres = frases.filter(function(f) { return !visto[huellaFrase(f)]; });
+    if (!libres.length) {
+      
+      var ultima = vistas.length ? vistas[vistas.length - 1] : '';
+      vistas = [];
+      libres = frases.filter(function(f) { return huellaFrase(f) !== ultima; });
+      if (!libres.length) { libres = frases; }
+    }
+    var f = libres[Math.floor(Math.random() * libres.length)];
+    vistas.push(huellaFrase(f));
+    if (vistas.length > frases.length) { vistas = vistas.slice(vistas.length - frases.length); }
+    guardarVistas(vistas);
+    return f;
+  }
+
+  function emojiFrase(f) {
+    return el('div', 'frase-emoji', f.e || '✨');
+  }
+
+  function pintarFrase(diapo) {
+    var p = diapo.p;
+    $('cabTitulo').textContent = p.titulo || 'Una frase para pensar';
+    var f = elegirFrase(p.frases || []);
+    var caja = el('div', 'frase');
+    if (/^https:\/\/upload\.wikimedia\.org\//.test(String(f.img || ''))) {
+      var foto = el('div', 'frase-foto');
+      var img = document.createElement('img');
+      img.alt = '';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      img.onerror = function() {
+        if (foto.parentNode) { foto.parentNode.replaceChild(emojiFrase(f), foto); }
+      };
+      img.src = String(f.img);
+      foto.appendChild(img);
+      caja.appendChild(foto);
+    } else {
+      caja.appendChild(emojiFrase(f));
+    }
+    var der = el('div', 'frase-der');
+    der.appendChild(el('div', 'frase-comillas', '“'));
+    var largo = String(f.t || '').length;
+    der.appendChild(el('div', 'frase-txt' + (largo > 120 ? ' largo' : (largo > 60 ? ' medio' : '')), f.t));
+    var autor = el('div', 'frase-autor', '— ' + (f.a || ''));
+    if (f.at) { autor.appendChild(el('span', 'frase-at', '(atribuida)')); }
+    der.appendChild(autor);
+    caja.appendChild(der);
+    $('cuerpo').appendChild(caja);
   }
 
   function pintarMensaje(diapo) {
@@ -564,7 +796,11 @@
       vaciar($('cuerpo'));
       ultimaClave = '';
       turno = turno + 1;
-      $('raiz').className = '';
+      $('raiz').className = 'sin-reloj';
+      
+      $('cuerpo').style.paddingTop = '';
+      $('cuerpo').style.paddingBottom = '';
+      $('cab').className = 'cab';
       pintarPortada(d || datos);
       temporizador = setTimeout(siguiente, 20000);
       return;
@@ -578,7 +814,10 @@
       turno = turno + 1;
       var completa = diapo.p.tipo === 'web' || diapo.p.tipo === 'imagen' || Boolean(diapo.ig);
       $('raiz').className = completa ? 'completa' : '';
+      
+      cambiarEsquina();
       if (diapo.ig) { pintarIgMedio(diapo, turno); }
+      else if (diapo.p.tipo === 'frase') { pintarFrase(diapo); }
       else if (diapo.igTexto) { pintarIgTexto(diapo); }
       else if (diapo.p.tipo === 'dace') { pintarDace(diapo); }
       else if (diapo.p.tipo === 'web') { pintarWeb(diapo, turno); }
@@ -617,6 +856,9 @@
   }
   setInterval(pintarReloj, 15000);
   setInterval(mover, 240000);
+  
+  window.addEventListener('resize', colocarReloj);
+  colocarReloj();
 })();
 </script>
 </body>
